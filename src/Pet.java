@@ -935,6 +935,12 @@ public class Pet extends JPanel {
         }
         boolean brushing = downTicks <= 255 && downTicks > 160;
         boolean shaking = downTicks <= 160 && downTicks > 125;
+        // shadow on the ground: smaller and fainter the higher he is
+        int air = Math.max(0, floorY() - window.getY());
+        int sw = Math.max(20, 90 - air / 3);
+        g.setColor(new Color(0, 0, 0, Math.max(15, 70 - air / 3)));
+        g.fillOval(getWidth() / 2 - sw / 2, getHeight() - 10, sw, 10);
+
         AffineTransform normal = g.getTransform();
         int w = h * frame.getWidth() / frame.getHeight();
 
